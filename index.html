@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Jeeto Cash – India’s Best Gaming Platform</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Poppins",sans-serif;}
+body{
+  background:url("bg-main.jpg") no-repeat center/cover;
+  color:#fff;text-align:center;
+  min-height:100vh;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;
+  overflow-x:hidden;position:relative;
+}
+.overlay{position:absolute;inset:0;background:rgba(0,0,0,0.55);z-index:0;}
+.container{position:relative;z-index:2;padding:20px;max-width:500px;width:100%;display:flex;flex-direction:column;align-items:center;}
+.logo{width:100px;margin-bottom:15px;filter:drop-shadow(0 0 10px gold);}
+h1{font-size:2rem;color:gold;text-shadow:0 0 10px #000;margin-bottom:6px;}
+p.tagline{font-size:1rem;margin-bottom:15px;color:#eee;}
+.features{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:15px 0;}
+.feature{background:rgba(255,255,255,0.1);border:1px solid gold;border-radius:12px;padding:6px 12px;font-size:0.8rem;color:gold;backdrop-filter:blur(4px);}
+.phone-frame{position:relative;width:240px;height:500px;border:6px solid gold;border-radius:40px;overflow:hidden;margin:20px auto;background:#000;box-shadow:0 0 30px rgba(255,215,0,0.5);}
+.slider{width:400%;height:100%;display:flex;animation:slide 20s infinite;}
+.slider img{width:25%;height:100%;object-fit:cover;}
+@keyframes slide{
+  0%{transform:translateX(0);}
+  20%{transform:translateX(0);}
+  25%{transform:translateX(-25%);}
+  45%{transform:translateX(-25%);}
+  50%{transform:translateX(-50%);}
+  70%{transform:translateX(-50%);}
+  75%{transform:translateX(-75%);}
+  95%{transform:translateX(-75%);}
+  100%{transform:translateX(0);}
+}
+.games{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-bottom:25px;}
+.game-card{background:rgba(255,255,255,0.1);border:1px solid gold;border-radius:15px;padding:8px;width:70px;text-align:center;transition:.3s;}
+.game-card:hover{transform:scale(1.07);}
+.game-card img{width:40px;height:40px;margin-bottom:4px;}
+.game-card span{font-size:.7rem;color:gold;}
+.download-btn{
+  background:linear-gradient(90deg,#FFD700,#FFB300,#FFD700);
+  color:#000;font-weight:bold;
+  padding:15px 40px;font-size:1.1rem;border:none;
+  border-radius:50px;cursor:pointer;box-shadow:0 0 25px gold;
+  animation:glow 2s infinite alternate;
+}
+@keyframes glow{
+  from{box-shadow:0 0 10px gold;}
+  to{box-shadow:0 0 35px #FFD700,0 0 60px #FFB300;}
+}
+.music-toggle{
+  position:absolute;top:15px;right:15px;z-index:3;
+  background:rgba(255,215,0,0.9);
+  border:none;border-radius:50%;
+  width:40px;height:40px;cursor:pointer;
+  font-size:1.1rem;color:#000;box-shadow:0 0 10px gold;
+  transition:.3s;
+}
+.music-toggle:hover{transform:scale(1.1);}
+footer{margin-top:25px;font-size:.85rem;color:#ccc;}
+@media(max-width:480px){
+  h1{font-size:1.7rem;}
+  .tagline{font-size:.9rem;}
+  .phone-frame{width:180px;height:380px;border-width:5px;}
+  .download-btn{padding:12px 35px;font-size:1rem;}
+}
+</style>
+</head>
+<body>
+
+<div class="overlay"></div>
+
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+<button class="music-toggle" id="musicBtn">🔇</button>
+
+<div class="container">
+  <img src="logo.png" alt="Jeeto Cash Logo" class="logo" />
+  <h1>Jeeto Cash</h1>
+  <p class="tagline">India’s #1 Platform for Lottery • 3 Patti • Akda Matka • Prediction & Casino Games</p>
+
+  <div class="features">
+    <div class="feature">💰 Win Real Cash</div>
+    <div class="feature">🎯 Prediction</div>
+    <div class="feature">🔥 3 Patti</div>
+    <div class="feature">🏆 VIP Rewards</div>
+  </div>
+
+  <div class="phone-frame">
+    <div class="slider">
+      <img src="ss1.jpg" alt="Screenshot 1" />
+      <img src="ss2.jpg" alt="Screenshot 2" />
+      <img src="ss3.jpg" alt="Screenshot 3" />
+      <img src="ss4.jpg" alt="Screenshot 4" />
+    </div>
+  </div>
+
+  <div class="games">
+    <div class="game-card"><img src="lottery.png"><span>Lottery</span></div>
+    <div class="game-card"><img src="cards.png"><span>3 Patti</span></div>
+    <div class="game-card"><img src="prediction.png"><span>Prediction</span></div>
+    <div class="game-card"><img src="casino.png"><span>Casino</span></div>
+    <div class="game-card"><img src="matka.png"><span>Matka</span></div>
+  </div>
+
+  <button class="download-btn" id="downloadBtn">⬇️ Download Now</button>
+
+  <footer>© 2025 Jeeto Cash | All Rights Reserved</footer>
+</div>
+
+<script>
+// Background Music Control
+const music = document.getElementById("bgMusic");
+const btn = document.getElementById("musicBtn");
+music.volume = 1;
+
+// Try to autoplay music
+const tryPlayMusic = () => {
+  music.play().then(() => {
+    console.log("Music playing automatically");
+  }).catch(() => {
+    console.log("Autoplay blocked, waiting for user interaction");
+    const startMusic = () => {
+      music.play();
+      document.removeEventListener("click", startMusic);
+      document.removeEventListener("touchstart", startMusic);
+    };
+    document.addEventListener("click", startMusic);
+    document.addEventListener("touchstart", startMusic);
+  });
+};
+window.addEventListener("load", tryPlayMusic);
+
+// Music toggle button
+btn.addEventListener("click", () => {
+  if (music.paused) {
+    music.play();
+    btn.textContent = "🔇";
+  } else {
+    music.pause();
+    btn.textContent = "🎵";
+  }
+});
+
+// Direct APK download - open MediaFire in new tab
+document.getElementById("downloadBtn").addEventListener("click", () => {
+  window.open("https://www.mediafire.com/file/eu28o5pnm9hp8mu/jeetocash.apk", "_blank");
+});
+</script>
+
+</body>
+</html>
